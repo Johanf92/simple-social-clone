@@ -1,0 +1,37 @@
+html,
+body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    background: #191063;
+    font-family: "Montserrat", sans-serif;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+#site-content {
+    position: relative;
+    z-index: 10;
+}
+
+.mycontent {
+    padding-top: 100px;
+}
+
+#note {
+    position: absolute;
+    color: rgba(249,241,204,1);
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    margin: auto;
+    text-align: center;
+    user-select: none;
+    font-family: Arial;
+}

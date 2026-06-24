@@ -1,0 +1,10 @@
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: black;
+    color: white;
+}
+
+.mycontent {
+    padding-top: 100px;
+}

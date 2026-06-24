@@ -1,0 +1,35 @@
+{% extends "posts/post_base.html" %}
+
+{% block prepost %}
+<div class="col-md-4">
+    {% if request.user.is_authenticated %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Your Groups</h5>
+
+                <ul class="list-unstyled">
+                    {% for membership in request.user.user_groups.all %}
+                        <li>
+                            <a href="{% url 'groups:single' slug=membership.group.slug %}">
+                                {{ membership.group.name }}
+                            </a>
+                        </li>
+                    {% empty %}
+                        <li>You are not in any groups yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block post_content %}
+<div class="col-md-8">
+    {% for post in post_list %}
+        {% include "posts/_post.html" %}
+    {% empty %}
+        <h3>No posts yet.</h3>
+    {% endfor %}
+</div>
+{% endblock %}
